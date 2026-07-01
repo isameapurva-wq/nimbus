@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nimbus — Demo Site for Cookie Consent Banner</title>
+<style>
+  :root{
+    --purple: #6C5CE7;
+    --purple-dark: #5A4BD4;
+    --ink: #1E1B2E;
+    --ink-soft: #6B7280;
+    --paper: #FFFFFF;
+    --line: #E9E7F5;
+    --bg: #F4F1FA;
+    --shadow: 0 12px 40px rgba(30, 27, 46, 0.18);
+  }
+
+  *{ box-sizing: border-box; margin:0; padding:0; }
+
+  body{
+    font-family: -apple-system, "Segoe UI", Inter, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+  }
+
+  nav{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 40px;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+  }
+  .logo{ font-weight: 800; font-size: 20px; color: var(--purple); }
+  nav ul{ display: flex; gap: 28px; list-style: none; }
+  nav a{ text-decoration: none; color: var(--ink-soft); font-size: 14px; font-weight: 600; }
+  nav a:hover{ color: var(--purple); }
+
+  .hero{
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 90px 24px 60px;
+    text-align: center;
+  }
+  .hero h1{ font-size: 44px; line-height: 1.15; margin-bottom: 16px; }
+  .hero span{ color: var(--purple); }
+  .hero p{
+    color: var(--ink-soft);
+    font-size: 17px;
+    max-width: 520px;
+    margin: 0 auto 28px;
+  }
+  .cta{
+    display: inline-block;
+    background: var(--purple);
+    color: #fff;
+    padding: 13px 28px;
+    border-radius: 10px;
+    font-weight: 700;
+    text-decoration: none;
+    font-size: 15px;
+  }
+  .cta:hover{ background: var(--purple-dark); }
+
+  .features{
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 40px 24px 100px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .feature{
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 24px;
+  }
+  .feature h3{ font-size: 16px; margin-bottom: 8px; }
+  .feature p{ font-size: 13.5px; color: var(--ink-soft); line-height: 1.5; }
+
+  footer{
+    text-align: center;
+    padding: 28px;
+    color: var(--ink-soft);
+    font-size: 13px;
+    border-top: 1px solid var(--line);
+  }
+
+  @media (max-width: 768px){
+    .features{ grid-template-columns: 1fr; }
+    .hero h1{ font-size: 32px; }
+    nav ul{ display: none; }
+  }
+
+  /* ===================== COOKIE CONSENT BANNER ===================== */
+  .cookie-banner{
+    position: fixed;
+    left: 24px;
+    bottom: 24px;
+    width: 380px;
+    max-width: calc(100vw - 48px);
+    background: var(--paper);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 14px;
+    transform: translateY(24px);
+    opacity: 0;
+    animation: rise 0.5s ease-out 0.4s forwards;
+    z-index: 1000;
+  }
+  @keyframes rise{ to{ transform: translateY(0); opacity: 1; } }
+
+  .cookie-icon{ width: 56px; height: 56px; flex-shrink: 0; }
+
+  .cookie-banner p{ margin: 0; font-size: 14.5px; line-height: 1.5; color: var(--ink); }
+  .cookie-banner a{ color: var(--purple); text-decoration: none; font-weight: 600; }
+  .cookie-banner a:hover{ text-decoration: underline; }
+
+  .cookie-actions{ display: flex; gap: 10px; width: 100%; margin-top: 4px; }
+
+  .btn{
+    flex: 1;
+    border: none;
+    border-radius: 10px;
+    padding: 11px 16px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+  }
+  .btn:focus-visible{ outline: 3px solid #C9C0F7; outline-offset: 2px; }
+
+  .btn-accept{ background: var(--purple); color: #fff; }
+  .btn-accept:hover{ background: var(--purple-dark); transform: translateY(-1px); }
+
+  .btn-reject{ background: var(--paper); color: var(--ink); border: 1.5px solid var(--line); }
+  .btn-reject:hover{ border-color: var(--purple); color: var(--purple); }
+
+  .manage-link{
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    text-decoration: underline;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+  }
+  .manage-link:hover{ color: var(--purple); }
+
+  .close-btn{
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: none;
+    background: transparent;
+    color: var(--ink-soft);
+    font-size: 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .close-btn:hover{ background: #F2F0FB; color: var(--ink); }
+
+  @media (max-width: 768px) and (min-width: 481px){
+    .cookie-banner{ left: 20px; right: 20px; bottom: 20px; width: auto; }
+  }
+
+  @media (max-width: 480px){
+    .cookie-banner{
+      left: 0; right: 0; bottom: 0;
+      width: 100%; max-width: 100%;
+      border-radius: 20px 20px 0 0;
+      padding: 20px 20px 24px;
+      animation: rise-mobile 0.4s ease-out 0.4s forwards;
+      transform: translateY(100%);
+    }
+    @keyframes rise-mobile{ to{ transform: translateY(0); opacity: 1; } }
+    .cookie-icon{ width: 48px; height: 48px; }
+    .cookie-banner p{ font-size: 13.5px; }
+    .cookie-actions{ flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Nimbus</div>
+  <ul>
+    <li><a href="#">Product</a></li>
+    <li><a href="#">Pricing</a></li>
+    <li><a href="#">About</a></li>
+    <li><a href="#">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <h1>Plan your day, <span>without the clutter</span></h1>
+  <p>Nimbus brings your tasks, notes, and calendar into one calm, distraction-free workspace built for focus.</p>
+  <a href="#" class="cta" onclick="return false;">Get started free</a>
+</section>
+
+<section class="features">
+  <div class="feature">
+    <h3>Fast by default</h3>
+    <p>Every action feels instant — no spinners, no waiting on sync.</p>
+  </div>
+  <div class="feature">
+    <h3>Works everywhere</h3>
+    <p>Fully responsive across desktop, tablet, and mobile out of the box.</p>
+  </div>
+  <div class="feature">
+    <h3>Privacy first</h3>
+    <p>You control what's tracked. Clear consent, always.</p>
+  </div>
+</section>
+
+<footer>© 2026 Nimbus Inc. This is a placeholder demo page for banner testing purposes.</footer>
+
+<div class="cookie-banner" id="cookieBanner" role="dialog" aria-live="polite" aria-label="Cookie consent">
+  <button class="close-btn" aria-label="Close" onclick="dismissBanner()">✕</button>
+
+  <svg class="cookie-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M32 6C17.6 6 6 17.6 6 32s11.6 26 26 26 26-11.6 26-26c0-1.4-.1-2.7-.3-4a8 8 0 0 1-9.7-9.7A25.9 25.9 0 0 0 32 6z" fill="#D9A46A"/>
+    <circle cx="22" cy="24" r="3" fill="#7A4B23"/>
+    <circle cx="34" cy="20" r="2.4" fill="#7A4B23"/>
+    <circle cx="42" cy="30" r="3" fill="#7A4B23"/>
+    <circle cx="24" cy="38" r="2.6" fill="#7A4B23"/>
+    <circle cx="36" cy="42" r="3" fill="#7A4B23"/>
+    <circle cx="45" cy="18" r="2" fill="#7A4B23"/>
+  </svg>
+
+  <p>
+    We use cookies to improve your browsing experience and show you relevant content.
+    By continuing, you agree to our <a href="#" onclick="return false;">Cookie Policy &amp; Privacy Notice</a>.
+  </p>
+
+  <div class="cookie-actions">
+    <button class="btn btn-reject" onclick="handleConsent('rejected')">Reject</button>
+    <button class="btn btn-accept" onclick="handleConsent('accepted')">Accept</button>
+  </div>
+
+  <button class="manage-link" onclick="handleConsent('manage')">Manage preferences</button>
+</div>
+
+<script>
+  function handleConsent(choice){
+    console.log('Cookie consent:', choice);
+    dismissBanner();
+  }
+  function dismissBanner(){
+    const banner = document.getElementById('cookieBanner');
+    banner.style.transition = 'opacity 0.25s ease, transform 0.25s ease';
+    banner.style.opacity = '0';
+    banner.style.transform = 'translateY(16px)';
+    setTimeout(() => banner.style.display = 'none', 250);
+  }
+</script>
+
+</body>
+</html>
